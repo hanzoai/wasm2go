@@ -1,5 +1,7 @@
 # wasm2go
 
+[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/hanzoai/wasm2go&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/hanzoai/wasm2go&ref=main&action=edit)
+
 `wasm2go` is an ahead-of-time compiler that translates a WebAssembly
 binary into **standalone Go source code**. The generated package runs
 the module natively — no interpreter and no embedded wasm runtime — so
