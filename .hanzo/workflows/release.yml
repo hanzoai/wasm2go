@@ -43,6 +43,7 @@ jobs:
       # that an artifact was built by this workflow from this commit
       # (gh attestation verify <file> --repo goccy/wasm2go).
       - name: Attest build provenance
+        if: ${{ env.ACTIONS_ID_TOKEN_REQUEST_URL != '' }}
         uses: actions/attest-build-provenance@v3
         with:
           subject-path: |
