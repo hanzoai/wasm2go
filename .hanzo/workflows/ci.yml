@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: linux-amd64
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -46,7 +46,7 @@ jobs:
   # bundle — only the full transpile backend produces packages that
   # run on the spliced targets.
   test-amd64-v2:
-    runs-on: ubuntu-latest
+    runs-on: linux-amd64
     env:
       GOAMD64: v2
     steps:
@@ -65,7 +65,7 @@ jobs:
         run: go test -count=1 ./transpile/... ./internal/gcasm/...
 
   test-arm64:
-    runs-on: ubuntu-24.04-arm
+    runs-on: linux-arm64
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -84,7 +84,7 @@ jobs:
 
   # Mandatory release gate: actually grow, read and write beyond 4GiB.
   test-memory64-beyond4g:
-    runs-on: ubuntu-latest
+    runs-on: linux-amd64
     env:
       WASM2GO_REQUIRE_MEM64_4G: "1"
     steps:
@@ -99,7 +99,7 @@ jobs:
 
 
   lint:
-    runs-on: ubuntu-latest
+    runs-on: linux-amd64
     steps:
       - name: Checkout
         uses: actions/checkout@v4
