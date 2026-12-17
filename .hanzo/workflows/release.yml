@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: linux-amd64
     permissions:
       contents: write # create the GitHub release and upload assets
       id-token: write # sign the build-provenance attestation
@@ -36,13 +36,14 @@ jobs:
       - name: Build and publish the release
         run: make release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
 
       # Record a build-provenance attestation for every release asset
       # GoReleaser produced, so consumers can cryptographically verify
       # that an artifact was built by this workflow from this commit
       # (gh attestation verify <file> --repo goccy/wasm2go).
       - name: Attest build provenance
+        if: ${{ env.ACTIONS_ID_TOKEN_REQUEST_URL != '' }}
         uses: actions/attest-build-provenance@v3
         with:
           subject-path: |
