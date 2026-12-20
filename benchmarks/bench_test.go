@@ -2,8 +2,8 @@ package benchmarks
 
 import (
 	"context"
-	"encoding/binary"
 	_ "embed"
+	"encoding/binary"
 	"testing"
 
 	"github.com/tetratelabs/wazero"
@@ -460,4 +460,3 @@ func BenchmarkCall_Wazero_Interpreter(b *testing.B) {
 		sinkI32 = int32(res[0])
 	}
 }
-
